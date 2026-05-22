@@ -15,8 +15,5 @@ export function callApi(reqMethod, apiUrl, jsonData, formData, responseHandler, 
     fetch(apiUrl, options)
         .then((res) => res.json())
         .then((data) => responseHandler(data))
-        .catch((err) => {
-            console.error("API request failed:", err);
-            alert("Network error: could not connect to backend. Please make sure the backend server is running and CORS is configured for localhost:5175.");
-        });
+        .catch((err) => alert(err));
 }

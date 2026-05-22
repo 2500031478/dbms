@@ -1,28 +1,26 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from controllers.init import *
+from Controllers.authenticationController import router
 
 app = FastAPI()
-origins = [
-    'http://localhost:5173',
-    'http://localhost:5175',
-    'http://localhost:5176'
-]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=["*"],
     allow_credentials=True,
-    allow_methods = ["*"],
-    allow_headers=["*"]
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
-app.include_router(AuthenticationRouter)
+app.include_router(router)
 
 @app.get("/")
 def home():
-    return "Started FaSTAPI on 15.4.2026...."
+    return {
+        "name":"vishalini",
+        "roll":4516
+    }
 
-@app.get("/klu")
-def klu1():
-    return "Welcome to Y25 S4 Class on 16.4.26"
+@app.get("/welcome")
+def welcome():
+    return "VISHALINI WELCOMES U 💗"
