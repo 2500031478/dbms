@@ -1,62 +1,71 @@
-from fastapi import APIRouter,Header
-from models.schemas import SigninSchema, SignupSchema
+from fastapi import APIRouter, Header
+from models.schemas import SigninSchema, SignupSchema, UserSchema
 import httpx
 
 router = APIRouter(prefix="/authservice")
 
-SPRING_URL = "http://localhost:8081/"
-
+SPRING_URL="http://localhost:8081/"
 
 @router.post("/signup")
 async def signup(U: SignupSchema):
     async with httpx.AsyncClient() as client:
         response = await client.post(
             SPRING_URL + "user/signup",
-            json=U.model_dump()
+            json=U.model_dump()   # Send data to Spring
         )
-    return response.json()
+    return response.json() # Returs back the response received from spring 
 
 @router.post("/signin")
 async def signin(U: SigninSchema):
-    print("Request came")
-
-    async with httpx.AsyncClient(timeout=5.0) as client:
+    async with httpx.AsyncClient() as client:
         response = await client.post(
             SPRING_URL + "user/signin",
-            json=U.model_dump()
+            json=U.model_dump()   # Send data to Spring
         )
-
-    print(response.status_code)
-    print(response.text)
-
-    return response.json()
-
+    return response.json() # Returs back the response received from spring
 
 @router.get("/uinfo")
-async def uinfo(Token:str = Header(...)):
+async def uinfo(Token: str = Header(...)):
     async with httpx.AsyncClient() as client:
         response = await client.get(
             SPRING_URL + "user/uinfo",
-            headers={"Token":Token}
+           headers = {"Token" : Token}
         )
-    return response.json()
-
+    return response.json() # Returs back the response received from spring
 
 @router.get("/profile")
-async def profile(Token:str = Header(...)):
+async def profile(Token: str = Header(...)):
     async with httpx.AsyncClient() as client:
         response = await client.get(
             SPRING_URL + "user/profile",
-            headers={"Token":Token}
+           headers = {"Token" : Token}
         )
-    return response.json()
-
+    return response.json() 
 
 @router.get("/getallusers/{PAGE}/{SIZE}")
-async def get_all_users(PAGE: int,SIZE: int,Token: str = Header(...)):
+async def getallusers(PAGE: int, SIZE: int, Token: str = Header(...)):
     async with httpx.AsyncClient() as client:
         response = await client.get(
             f"{SPRING_URL}user/getallusers/{PAGE}/{SIZE}",
-            headers={"token": Token}
+            headers = {"Token": Token}
+        )
+    return response.json()
+
+@router.post("/saveuser")
+async def saveuser(U: UserSchema, Token: str = Header(...)):
+    async with httpx.AsyncClient() as client:
+        response = await client.post(
+            f"{SPRING_URL}user/saveuser",
+            json = U.model_dump(),
+            headers = {"Token": Token}
+        )
+    return response.json()
+
+@router.delete("/deleteuser/{ID}")
+async def deleteuser(ID: int, Token: str = Header(...)):
+    async with httpx.AsyncClient() as client:
+        response = await client.delete(
+            f"{SPRING_URL}user/deleteuser/{ID}",
+            headers = {"Token": Token}
         )
     return response.json()

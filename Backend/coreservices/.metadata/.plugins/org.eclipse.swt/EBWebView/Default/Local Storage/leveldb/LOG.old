@@ -1,3 +1,3 @@
-2026/05/16-09:55:10.740 8150 Reusing MANIFEST C:\DBMS\Backend\coreservices\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/MANIFEST-000001
-2026/05/16-09:55:10.753 8150 Recovering log #3
-2026/05/16-09:55:10.759 8150 Reusing old log C:\DBMS\Backend\coreservices\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/000003.log 
+2026/05/23-09:39:36.047 23e8 Reusing MANIFEST D:\DBMSS\Backend\coreservices\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/MANIFEST-000001
+2026/05/23-09:39:36.058 23e8 Recovering log #3
+2026/05/23-09:39:36.061 23e8 Reusing old log D:\DBMSS\Backend\coreservices\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/000003.log 

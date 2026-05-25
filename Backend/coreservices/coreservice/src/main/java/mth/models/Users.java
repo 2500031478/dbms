@@ -26,8 +26,8 @@ public class Users {
     Long role;
     Integer status;
 
-    public void setRole(Long role) {
-        this.role = role;
+    public void setRole(int i) {
+        this.role = (long) i;
     }
 
 
